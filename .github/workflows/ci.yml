@@ -35,6 +35,12 @@ jobs:
         with:
           go-version-file: "core/go.mod"
 
+      - name: Cache Go modules
+        uses: actions/cache@v4
+        with:
+          path: ~/go/pkg/mod
+          key: ${{ runner.os }}-go-${{ hashFiles('core/go.mod', 'core/go.sum') }}
+
       - name: Go test
         working-directory: core
         run: |
@@ -51,6 +57,12 @@ jobs:
         uses: actions/setup-go@v7
         with:
           go-version-file: "core/go.mod"
+
+      - name: Cache Go modules
+        uses: actions/cache@v4
+        with:
+          path: ~/go/pkg/mod
+          key: ${{ runner.os }}-go-${{ hashFiles('core/go.mod', 'core/go.sum') }}
 
       - name: Run Linter
         uses: golangci/golangci-lint-action@v9
@@ -89,6 +101,12 @@ jobs:
         with:
           go-version-file: "mcp-servers/go.mod"
 
+      - name: Cache Go modules
+        uses: actions/cache@v4
+        with:
+          path: ~/go/pkg/mod
+          key: ${{ runner.os }}-go-${{ hashFiles('mcp-servers/go.mod', 'mcp-servers/go.sum') }}
+
       - name: Go test
         working-directory: mcp-servers
         run: |
@@ -105,6 +123,12 @@ jobs:
         uses: actions/setup-go@v7
         with:
           go-version-file: "mcp-servers/go.mod"
+
+      - name: Cache Go modules
+        uses: actions/cache@v4
+        with:
+          path: ~/go/pkg/mod
+          key: ${{ runner.os }}-go-${{ hashFiles('mcp-servers/go.mod', 'mcp-servers/go.sum') }}
 
       - name: Run Linter
         uses: golangci/golangci-lint-action@v9
@@ -142,6 +166,12 @@ jobs:
         uses: actions/setup-go@v7
         with:
           go-version-file: "openapi-mcp/go.mod"
+
+      - name: Cache Go modules
+        uses: actions/cache@v4
+        with:
+          path: ~/go/pkg/mod
+          key: ${{ runner.os }}-go-${{ hashFiles('openapi-mcp/go.mod', 'openapi-mcp/go.sum') }}
 
       - name: Run Linter
         uses: golangci/golangci-lint-action@v9
